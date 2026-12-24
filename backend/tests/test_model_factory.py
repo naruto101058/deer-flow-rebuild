@@ -1,9 +1,9 @@
 import pytest
 from langchain_deepseek import ChatDeepSeek
-
+from pathlib import Path
 from deerflow.config.app_config import AppConfig
 from deerflow.models.factory import create_chat_model
-
+from deerflow.models.patched_deepseek import PatchedChatDeepSeek
 
 @pytest.fixture
 def app_config(monkeypatch):
@@ -76,3 +76,12 @@ def test_factory_does_not_modify_config(app_config):
     create_chat_model("deepseek-main", app_config=app_config)
 
     assert app_config.model_dump() == before
+
+def test_example_config_selects_patched_deepseek(monkeypatch):
+    monkeypatch.setenv("DEEPSEEK_API_KEY", "unit-test-key")
+
+    config_path = Path(__file__).resolve().parents[2] / "config.example.yaml"
+    config = AppConfig.from_file(config_path)
+    model = create_chat_model("deepseek-main", app_config=config)
+
+    assert type(model) is PatchedChatDeepSeek
