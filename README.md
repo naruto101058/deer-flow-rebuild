@@ -17,7 +17,7 @@
 
 本项目使用极速的 Python 包管理工具 [uv](https://github.com/astral-sh/uv) 进行环境和依赖管理。
 
-**注意：由于项目的配置文件位于后端目录中，因此安装、启动和测试命令都需要在 `backend/` 目录下执行。**
+**注意：依赖声明和锁文件位于 `backend/`，运行配置 `config.yaml` 和 `.env` 位于仓库根目录。以下安装、启动和测试命令在 `backend/` 下执行。**
 
 执行以下命令，严格按照已提交的锁文件进行环境安装：
 
@@ -82,4 +82,8 @@ uv run --no-sync python scripts/chat.py --config ../config.yaml --model deepseek
 uv run --no-sync python -m pytest -q
 ```
 
-本轮支持单次终端调用；流式输出和Agent工具循环后续实现。
+示例配置中的 `deepseek-main` 使用 `PatchedChatDeepSeek`。当请求包含历史消息时，
+它会恢复助手消息中已有的 `reasoning_content`，并规范工具调用消息的空内容。
+已有本地 `config.yaml` 的用户需要同步更新对应模型的 `use` 字段。
+
+当前 CLI 每次运行只发送一条用户消息。连续对话和自动执行工具将在后续实现。

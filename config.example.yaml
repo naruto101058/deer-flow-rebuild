@@ -1,6 +1,7 @@
 models:
   - name: deepseek-main
-    use: langchain_deepseek:ChatDeepSeek
+    # use: langchain_deepseek:ChatDeepSeek
+    use: deerflow.models.patched_deepseek:PatchedChatDeepSeek
     model: deepseek-flash
     api_base: https://api.deepseek.com
     timeout: 60
