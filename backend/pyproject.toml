@@ -10,6 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "deerflow-rebuild-harness",
     "fastapi==0.136.1",
+    "python-dotenv>=1.2.4",
     "uvicorn[standard]==0.46.0",
 ]
 

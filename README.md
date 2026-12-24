@@ -50,3 +50,36 @@ uv run uvicorn app.gateway.app:app --host 127.0.0.1 --port 8101 --reload
 ```bash
 uv run python -m pytest -q
 ```
+# 配置驱动的DeepSeek终端调用
+
+从仓库根目录准备运行配置；已有config.yaml时保留原文件：
+
+```bash
+cp -n config.example.yaml config.yaml
+```
+
+在仓库根目录创建本地 `.env`，自行填写 `DEEPSEEK_API_KEY`。
+`config.yaml` 和 `.env` 是本地运行文件，不提交；仓库提供不含Key的
+`config.example.yaml`。模型ID应填写供应商账户实际可用的值。
+
+CLI在解析参数后、创建模型前加载项目根 `.env`。
+已有进程环境变量优先，文件中的同名值不会覆盖它。
+
+从backend目录运行：
+
+```bash
+cd backend
+uv sync --locked --group dev
+uv run --no-sync python scripts/chat.py --config ../config.yaml --model deepseek-main --prompt "请用三句话解释模型工厂。"
+```
+
+`--model` 对应配置项的 `name`，不是供应商模型ID；省略时使用首个配置。
+命令先打印消息类型，再打印回答内容。真实请求需要有效Key并可能产生API费用。
+
+默认测试不调用远程模型，也不需要真实Key：
+
+```bash
+uv run --no-sync python -m pytest -q
+```
+
+本轮支持单次终端调用；流式输出和Agent工具循环后续实现。
