@@ -1,0 +1,10 @@
+models:
+  - name: deepseek-main
+    use: langchain_deepseek:ChatDeepSeek
+    model: deepseek-flash
+    api_base: https://api.deepseek.com
+    timeout: 60
+    max_retries: 0
+    extra_body:
+      thinking:
+        type: disabled

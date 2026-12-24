@@ -2,7 +2,12 @@
 name = "deerflow-rebuild-harness"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "langchain-core==1.4.9",
+    "langchain-deepseek==1.0.1",
+    "pydantic>=2.12.5,<3",
+    "pyyaml>=6.0.3,<7",
+]
 
 [build-system]
 requires = ["hatchling"]

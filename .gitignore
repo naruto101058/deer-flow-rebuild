@@ -21,5 +21,6 @@ __pycache__/
 *.swp
 .DS_Store  # Mac 系统的恶心文件
 /学习笔记.md
+/config.yaml
 # 5. 依赖包管理锁文件？
 # 注意：uv.lock 或 requirements.txt 是**必须**提交的，所以千万别把它们写进 gitignore！
